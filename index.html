@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WonderHub | Read. Learn. Create.</title>
+<style>
+:root{--purple:#6d3ac7;--deep:#45218d;--pink:#ff78b7;--lilac:#f2eaff;--ink:#29223b;--muted:#766d83;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#faf8ff;color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--purple);color:white;font-weight:700}
+button:hover{filter:brightness(.94)}
+button.secondary{background:#eee7fb;color:var(--deep)}
+button.pink{background:var(--pink);color:#402044}
+button.danger{background:#ffe6ed;color:#a32850}
+button.small{padding:7px 10px;font-size:13px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ded5ec;border-radius:10px;background:white;color:var(--ink);margin:6px 0 12px}
+textarea{min-height:120px;resize:vertical}
+header{background:linear-gradient(110deg,#51258c,#8d55d9);color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:.4px}
+.logo span{color:#ffc4e2}
+header small{display:block;opacity:.85;margin-top:3px}
+nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 5%;background:white;box-shadow:0 3px 12px #28114a12;position:sticky;top:0;z-index:5}
+nav button{background:transparent;color:#59417b;padding:10px 12px}
+nav button.active,nav button:hover{background:var(--lilac);color:var(--deep)}
+main{max-width:1150px;margin:25px auto;padding:0 18px 50px}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(120deg,#efe2ff,#ffe5f2);border-radius:24px;padding:35px;margin-bottom:24px}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;color:#48217f}
+.hero p{max-width:650px;line-height:1.6;color:#594b69}
+h2{color:#4d278b;margin-top:25px}
+h3{margin:8px 0}
+.muted{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;border:1px solid #eee8f7;border-radius:18px;padding:17px;box-shadow:0 5px 18px #28114a09}
+.bookcover{height:145px;border-radius:13px;background:linear-gradient(135deg,#d9c5ff,#ffc5df);display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;color:#48217f;font-size:20px;font-weight:900;margin-bottom:12px}
+.bookcover span{font-size:35px;display:block;margin-bottom:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-block;background:#f0e8ff;color:#6335a0;padding:5px 9px;border-radius:30px;font-size:12px;margin:3px}
+.stat{font-size:30px;font-weight:900;color:var(--purple)}
+.hidden{display:none!important}
+.welcome{min-height:100vh;background:radial-gradient(circle at top right,#ffd9ed,transparent 38%),linear-gradient(140deg,#f3eaff,#fff8fc);display:flex;align-items:center;justify-content:center;padding:22px}
+.welcome-box{max-width:780px;width:100%;background:white;border-radius:28px;padding:35px;box-shadow:0 18px 60px #51258c20;text-align:center}
+.welcome-logo{font-size:42px;font-weight:900;color:var(--deep)}
+.welcome-logo span{color:var(--pink)}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:25px}
+.choice .card{padding:23px}
+.choice .emoji{font-size:42px}
+.profile-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #eee}
+.reader{max-width:800px;margin:auto}
+.reader-text{font-family:Georgia,serif;font-size:19px;line-height:1.85;white-space:pre-wrap;background:white;padding:25px;border-radius:15px;min-height:300px}
+footer{text-align:center;color:#958ba2;padding:25px}
+@media(max-width:600px){header{padding:15px}nav{position:static}main{padding:0 12px}.hero{padding:23px}.welcome-box{padding:24px}}
+</style>
+</head>
+<body>
+
+<section id="welcome" class="welcome">
+ <div class="welcome-box">
+  <div class="welcome-logo">Wonder<span>Hub</span> ✨</div>
+  <p class="muted">Read. Learn. Create. Discover.</p>
+  <h1>Your world of imagination starts here!</h1>
+  <p class="muted">Explore books, test your knowledge, write stories and create characters.</p>
+  <div class="choice">
+   <div class="card">
+    <div class="emoji">🚀</div>
+    <h3>Continue as Guest</h3>
+    <p class="muted">Enter immediately. No profile or registration required.</p>
+    <button class="pink" onclick="enterGuest()">Continue as Guest</button>
+   </div>
+   <div class="card">
+    <div class="emoji">🌟</div>
+    <h3>Use a Profile</h3>
+    <p class="muted">Create or choose a profile to keep separate progress.</p>
+    <button onclick="showProfileChooser()">Create or Choose Profile</button>
+   </div>
+  </div>
+  <p class="muted" style="font-size:12px;margin-top:25px">Your activity is saved locally in this browser. Profiles are not online accounts.</p>
+ </div>
+</section>
+
+<section id="app" class="hidden">
+<header>
+ <div><div class="logo">Wonder<span>Hub</span> ✨</div><small>Read. Learn. Create. Discover.</small></div>
+ <div>Welcome, <strong id="userName">Guest</strong>! <button class="secondary small" onclick="logout()">Switch user</button></div>
+</header>
+<nav id="navigation">
+ <button data-page="home" class="active" onclick="showPage('home')">Home</button>
+ <button data-page="library" onclick="showPage('library')">Library</button>
+ <button data-page="myLibrary" onclick="showPage('myLibrary')">My Library</button>
+ <button data-page="quiz" onclick="showPage('quiz')">Quizzes</button>
+ <button data-page="studio" onclick="showPage('studio')">Creative Studio</button>
+ <button data-page="characters" onclick="showPage('characters')">Characters</button>
+ <button data-page="achievements" onclick="showPage('achievements')">Achievements</button>
+ <button data-page="profile" onclick="showPage('profile')">My Space</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <h1>Welcome to WonderHub! 🌈</h1>
+  <p>A place where stories come alive, curious minds grow and creativity has no limits. What would you like to explore today?</p>
+  <div class="actions"><button onclick="showPage('library')">Explore books</button><button class="secondary" onclick="showPage('quiz')">Take a quiz</button><button class="secondary" onclick="showPage('studio')">Create a story</button></div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="stat" id="pointsStat">0</div><div class="muted">Wonder points</div></div>
+  <div class="card"><div class="stat" id="startedStat">0</div><div class="muted">Books started</div></div>
+  <div class="card"><div class="stat" id="finishedStat">0</div><div class="muted">Books finished</div></div>
+  <div class="card"><div class="stat" id="quizStat">0</div><div class="muted">Quizzes completed</div></div>
+ </div>
+ <h2>Continue reading</h2><div id="continueReading" class="grid"></div>
+ <h2>Explore WonderHub</h2>
+ <div class="grid">
+  <div class="card"><h3>📚 Digital Library</h3><p class="muted">Discover classic books.</p><button onclick="showPage('library')">Visit library</button></div>
+  <div class="card"><h3>🧠 Quizzes</h3><p class="muted">Challenge your knowledge.</p><button onclick="showPage('quiz')">Start learning</button></div>
+  <div class="card"><h3>✍️ Creative Studio</h3><p class="muted">Write and publish your ideas.</p><button onclick="showPage('studio')">Get creative</button></div>
+ </div>
+</section>
+
+<section id="library" class="page">
+ <h1>📚 Digital Library</h1>
+ <p class="muted">Explore classic books available through Project Gutenberg.</p>
+ <input id="bookSearch" placeholder="Search for a book or author..." oninput="renderBooks()">
+ <select id="categoryFilter" onchange="renderBooks()">
+  <option value="All">All categories</option><option>Adventure</option><option>Fantasy</option><option>Classics</option><option>Mystery</option><option>Children</option><option>Romance</option>
+ </select>
+ <div id="bookGrid" class="grid"></div>
+</section>
+
+<section id="myLibrary" class="page">
+ <h1>💜 My Library</h1>
+ <p class="muted">Your favourites, recently opened books and reading progress.</p>
+ <h2>Favourites</h2><div id="favouriteBooks" class="grid"></div>
+ <h2>Recently opened</h2><div id="recentBooks" class="grid"></div>
+ <h2>All reading progress</h2><div id="readingProgress" class="grid"></div>
+</section>
+
+<section id="reader" class="page">
+ <div class="reader">
+  <button class="secondary small" onclick="showPage('library')">← Back to Library</button>
+  <h1 id="readerTitle">Book title</h1>
+  <p class="muted" id="readerAuthor"></p>
+  <div class="actions">
+   <button class="secondary" onclick="changeFont(-1)">A−</button>
+   <button class="secondary" onclick="changeFont(1)">A+</button>
+   <button class="secondary" onclick="previousPage()">Previous</button>
+   <button onclick="nextPage()">Next page</button>
+  </div>
+  <p id="readerPageLabel" class="muted"></p>
+  <div id="readerText" class="reader-text">Loading your book...</div>
+  <div class="actions"><button class="secondary" onclick="toggleFavourite(currentBookId)">♡ Favourite</button><button onclick="nextPage()">Continue reading →</button></div>
+  <p class="muted" id="readerMessage"></p>
+ </div>
+</section>
+
+<section id="quiz" class="page">
+ <h1>🧠 WonderHub Quizzes</h1>
+ <p class="muted">Choose a subject and earn 10 points for every correct answer.</p>
+ <div id="quizStart" class="grid"></div>
+ <div id="quizArea" class="card hidden"></div>
+</section>
+
+<section id="studio" class="page">
+ <h1>✍️ Creative Studio</h1>
+ <p class="muted">Your imagination deserves a space of its own.</p>
+ <div class="card">
+  <h3>Write a story or poem</h3>
+  <label>Title</label><input id="storyTitle" placeholder="Give your creation a title">
+  <label>Your writing</label><textarea id="storyBody" placeholder="Once upon a time..."></textarea>
+  <button onclick="saveStory()">Save my creation</button>
+ </div>
+ <h2>My creations</h2><div id="storyList" class="grid"></div>
+</section>
+
+<section id="characters" class="page">
+ <h1>🎭 Character Creator</h1>
+ <p class="muted">Invent a character for a story, game or imaginary world.</p>
+ <div class="card">
+  <label>Character name</label><input id="characterName" placeholder="e.g. Zara">
+  <label>Character type</label><select id="characterType"><option>Explorer</option><option>Detective</option><option>Inventor</option><option>Magician</option><option>Hero</option><option>Animal</option><option>Other</option></select>
+  <label>Personality and description</label><textarea id="characterDescription" placeholder="Describe your character..."></textarea>
+  <button onclick="saveCharacter()">Create character</button>
+ </div>
+ <h2>My characters</h2><div id="characterList" class="grid"></div>
+</section>
+
+<section id="achievements" class="page">
+ <h1>🏆 Achievements</h1>
+ <p class="muted">Every little step counts. Keep exploring!</p>
+ <div id="achievementList" class="grid"></div>
+</section>
+
+<section id="profile" class="page">
+ <h1>🌟 My Space</h1>
+ <div id="profileDetails" class="card"></div>
+ <h2>My activity</h2><div id="activityDetails" class="grid"></div>
+</section>
+</main>
+<footer>WonderHub · Read. Learn. Create. Discover. ✨</footer>
+</section>
+
+<script>
+const books=[
+[113,"The Secret Garden","Frances Hodgson Burnett","Children"],
+[11,"Alice's Adventures in Wonderland","Lewis Carroll","Fantasy"],
+[1874,"The Railway Children","E. Nesbit","Children"],
+[55,"The Wonderful Wizard of Oz","L. Frank Baum","Fantasy"],
+[45,"Anne of Green Gables","L. M. Montgomery","Classics"],
+[514,"Little Women","Louisa May Alcott","Classics"],
+[1448,"Heidi","Johanna Spyri","Children"],
+[120,"Treasure Island","Robert Louis Stevenson","Adventure"],
+[271,"Black Beauty","Anna Sewell","Children"],
+[46,"A Christmas Carol","Charles Dickens","Classics"],
+[236,"The Jungle Book","Rudyard Kipling","Adventure"],
+[74,"The Adventures of Tom Sawyer","Mark Twain","Adventure"],
+[289,"The Wind in the Willows","Kenneth Grahame","Children"],
+[103,"Around the World in Eighty Days","Jules Verne","Adventure"],
+[146,"A Little Princess","Frances Hodgson Burnett","Children"],
+[174,"The Princess and the Goblin","George MacDonald","Fantasy"],
+[1342,"Pride and Prejudice","Jane Austen","Romance"],
+[1661,"The Adventures of Sherlock Holmes","Arthur Conan Doyle","Mystery"],
+[35,"The Time Machine","H. G. Wells","Fantasy"],
+[215,"The Call of the Wild","Jack London","Adventure"],
+[910,"White Fang","Jack London","Adventure"],
+[76,"Adventures of Huckleberry Finn","Mark Twain","Adventure"],
+[2591,"Grimms' Fairy Tales","The Brothers Grimm","Fantasy"],
+[12,"Through the Looking-Glass","Lewis Carroll","Fantasy"],
+[902,"The Happy Prince and Other Tales","Oscar Wilde","Fantasy"],
+[421,"Kidnapped","Robert Louis Stevenson","Adventure"],
+[778,"Five Children and It","E. Nesbit","Fantasy"],
+[2781,"Just So Stories","Rudyard Kipling","Children"],
+[41,"The Legend of Sleepy Hollow","Washington Irving","Mystery"],
+[503,"The Blue Fairy Book","Andrew Lang","Fantasy"]
+];
+const quizzes={
+"General Knowledge":[["Which planet is known as the Red Planet?","Mars",["Venus","Mars","Jupiter","Saturn"]],["How many days are in a leap year?","366",["365","364","366","360"]],["What is the capital of Japan?","Tokyo",["Seoul","Beijing","Tokyo","Bangkok"]]],
+"Science":[["What is the centre of an atom called?","Nucleus",["Cell","Nucleus","Tissue","Organ"]],["Which gas do plants absorb?","Carbon dioxide",["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"]],["What force pulls objects towards Earth?","Gravity",["Friction","Gravity","Magnetism","Pressure"]]],
+"English":[["Which word is a noun?","Happiness",["Quickly","Happiness","Run","Beautiful"]],["What is the opposite of ancient?","Modern",["Old","Historic","Modern","Past"]],["Which is a synonym for 'enormous'?","Huge",["Tiny","Huge","Narrow","Weak"]]],
+"Mathematics":[["What is 12 × 8?","96",["86","92","96","108"]],["What is 144 ÷ 12?","12",["10","11","12","14"]],["What is 25% of 200?","50",["25","40","50","75"]]],
+"Geography":[["Which is the largest ocean?","Pacific Ocean",["Atlantic Ocean","Indian Ocean","Arctic Ocean","Pacific Ocean"]],["Which continent is Nigeria in?","Africa",["Asia","Africa","Europe","South America"]],["What is the imaginary line around Earth's middle called?","Equator",["Prime Meridian","Equator","Tropic of Cancer","Axis"]]]
+};
+const KEY="wonderhubProfilesV10",GUEST="wonderhubGuestV10";
+let profiles={},mode="guest",activeId=null,guestData=null,readerPages=[],readerPage=0,currentBookId=null,fontSize=19,quizSubject="",quizIndex=0,quizScore=0,quizQuestions=[];
+function fresh(name){return {name,points:0,quizzes:0,favourites:[],stories:[],characters:[],reading:{},recent:[]}}
+function normalise(p){p=p||fresh("Reader");return {...fresh(p.name||"Reader"),...p,favourites:p.favourites||[],stories:p.stories||[],characters:p.characters||[],reading:p.reading||{},recent:p.recent||[]}}
+function loadData(){
+ try{
+  const saved=localStorage.getItem(KEY);
+  if(saved)profiles=JSON.parse(saved)||{};
+  else{
+   let old=localStorage.getItem("wonderhubProfilesV9")||localStorage.getItem("wonderhubProfilesV8");
+   if(old){profiles=JSON.parse(old)||{};Object.keys(profiles).forEach(k=>profiles[k]=normalise(profiles[k]));}
+  }
+ }catch(e){profiles={}}
+ Object.keys(profiles).forEach(k=>profiles[k]=normalise(profiles[k]));
+ try{guestData=normalise(JSON.parse(localStorage.getItem(GUEST))||fresh("Guest"))}catch(e){guestData=fresh("Guest")}
+ saveAll();
+}
+function saveAll(){try{localStorage.setItem(KEY,JSON.stringify(profiles));localStorage.setItem(GUEST,JSON.stringify(guestData))}catch(e){alert("Your browser storage is full. Some progress may not save.")}}
+function current(){return mode==="guest"?guestData:profiles[activeId]}
+function enterGuest(){mode="guest";activeId=null;guestData=normalise(guestData);openApp()}
+function showProfileChooser(){
+ const names=Object.keys(profiles);
+ let html='<div class="welcome"><div class="welcome-box"><div class="welcome-logo">Choose your space ✨</div><p class="muted">Select a profile or create a new one.</p>';
+ if(names.length)names.forEach(id=>{html+='<div class="profile-row"><strong>'+escapeHTML(profiles[id].name)+'</strong><button onclick="selectProfile('+JSON.stringify(id)+')">Enter</button></div>'});
+ html+='<div class="card" style="margin-top:18px;text-align:left"><h3>Create a profile</h3><input id="newProfileName" placeholder="Enter a profile name"><button onclick="createProfile()">Create profile</button></div><p><button class="secondary" onclick="showWelcome()">Back</button></p></div></div>';
+ document.getElementById("welcome").innerHTML=html;
+}
+function showWelcome(){location.reload()}
+function createProfile(){
+ const name=document.getElementById("newProfileName").value.trim();
+ if(!name){alert("Please enter a profile name.");return}
+ if(Object.keys(profiles).length>=8){alert("You can create up to 8 profiles on this browser.");return}
+ const id="p"+Date.now();profiles[id]=fresh(name);activeId=id;mode="profile";saveAll();openApp();
+}
+function selectProfile(id){if(!profiles[id])return;activeId=id;mode="profile";openApp()}
+function logout(){document.getElementById("app").classList.add("hidden");document.getElementById("welcome").classList.remove("hidden");showWelcome()}
+function openApp(){
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("userName").textContent=current().name;
+ showPage("home");refresh();
+}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="library")renderBooks();
+ if(id==="myLibrary")renderMyLibrary();
+ if(id==="studio")renderStories();
+ if(id==="characters")renderCharacters();
+ if(id==="achievements")renderAchievements();
+ if(id==="profile")renderProfile();
+ if(id==="quiz")renderQuizStart();
+}
+function refresh(){
+ const d=current(),entries=Object.values(d.reading);
+ document.getElementById("pointsStat").textContent=d.points;
+ document.getElementById("startedStat").textContent=entries.length;
+ document.getElementById("finishedStat").textContent=entries.filter(x=>x.finished).length;
+ document.getElementById("quizStat").textContent=d.quizzes;
+ document.getElementById("userName").textContent=d.name;
+ const recent=d.recent.slice(0,3).map(id=>books.find(b=>b[0]===id)).filter(Boolean);
+ document.getElementById("continueReading").innerHTML=recent.length?recent.map(b=>bookCard(b)).join(""):'<p class="muted">Your reading journey starts here. Open a book to see it here!</p>';
+}
+function bookCard(b){
+ const r=current().reading[b[0]],fav=current().favourites.includes(b[0]);
+ return '<div class="card"><div class="bookcover"><div><span>📖</span>'+escapeHTML(b[1])+'</div></div><h3>'+escapeHTML(b[1])+'</h3><p class="muted">'+escapeHTML(b[2])+'</p><span class="pill">'+escapeHTML(b[3])+'</span><p class="muted">'+(r?(r.finished?"Finished":Math.round((r.page||0)/Math.max(r.pages||1,1)*100)+"% read"):"Not started")+'</p><div class="actions"><button onclick="openBook('+b[0]+')">Read</button><button class="secondary small" onclick="toggleFavourite('+b[0]+')">'+(fav?"♥":"♡")+'</button></div></div>';
+}
+function renderBooks(){
+ const q=(document.getElementById("bookSearch").value||"").toLowerCase(),cat=document.getElementById("categoryFilter").value;
+ const found=books.filter(b=>(cat==="All"||b[3]===cat)&&(b[1]+" "+b[2]).toLowerCase().includes(q));
+ document.getElementById("bookGrid").innerHTML=found.map(bookCard).join("")||'<p>No books found. Try another search.</p>';
+}
+function toggleFavourite(id){
+ const d=current(),i=d.favourites.indexOf(id);
+ if(i>=0)d.favourites.splice(i,1);else d.favourites.push(id);
+ saveAll();refresh();if(document.getElementById("myLibrary").classList.contains("active"))renderMyLibrary();if(document.getElementById("library").classList.contains("active"))renderBooks();
+}
+function renderMyLibrary(){
+ const d=current(),f=d.favourites.map(id=>books.find(b=>b[0]===id)).filter(Boolean),recent=d.recent.map(id=>books.find(b=>b[0]===id)).filter(Boolean);
+ document.getElementById("favouriteBooks").innerHTML=f.map(bookCard).join("")||'<p class="muted">Books you favourite will appear here.</p>';
+ document.getElementById("recentBooks").innerHTML=recent.map(bookCard).join("")||'<p class="muted">You have not opened a book yet.</p>';
+ const items=Object.entries(d.reading).map(([id,r])=>({b:books.find(b=>b[0]===Number(id)),r})).filter(x=>x.b);
+ document.getElementById("readingProgress").innerHTML=items.map(x=>'<div class="card"><h3>'+escapeHTML(x.b[1])+'</h3><p class="muted">'+(x.r.finished?"Finished": "Page "+((x.r.page||0)+1))+'</p><div style="height:9px;background:#eee;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+(x.r.finished?100:Math.min(100,Math.round((x.r.page||0)/Math.max(x.r.pages||1,1)*100)))+'%;background:#8b58d2"></div></div><div class="actions"><button onclick="openBook('+x.b[0]+')">Continue</button></div></div>').join("")||'<p class="muted">Your reading progress will appear here.</p>';
+}
+async function openBook(id){
+ currentBookId=id;readerPage=0;fontSize=19;
+ const b=books.find(x=>x[0]===id);if(!b)return;
+ const d=current();if(!d.reading[id])d.reading[id]={page:0,pages:1,finished:false};
+ d.recent=[id,...d.recent.filter(x=>x!==id)].slice(0,12);saveAll();refresh();
+ document.getElementById("readerTitle").textContent=b[1];
+ document.getElementById("readerAuthor").textContent="By "+b[2];
+ document.getElementById("readerText").textContent="Loading book text...";
+ document.getElementById("readerMessage").textContent="Book text is being retrieved from Project Gutenberg.";
+ showPage("reader");
+ try{
+  let response=await fetch("https://www.gutenberg.org/cache/epub/"+id+"/pg"+id+".txt");
+  if(!response.ok)throw new Error("Could not load this edition.");
+  let text=await response.text();
+  text=text.replace(/\r/g,"").replace(/[\s\S]*?\*\*\* START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK [^*]+\*\*\*/i,"").replace(/\*\*\* END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[\s\S]*/i,"").trim();
+  const words=text.split(/\s+/),size=420;readerPages=[];
+  for(let i=0;i<words.length;i+=size)readerPages.push(words.slice(i,i+size).join(" "));
+  if(!readerPages.length)readerPages=["Text was unavailable for this edition."];
+  const saved=current().reading[id];readerPage=Math.min(saved.page||0,readerPages.length-1);
+  saved.pages=readerPages.length;displayReader();
+ }catch(e){
+  document.getElementById("readerText").textContent="Sorry, this book could not be loaded right now. Please check your internet connection and try again.";
+  document.getElementById("readerMessage").textContent="You can return to the library and try again later.";
+ }
+}
+function displayReader(){
+ const r=current().reading[currentBookId];if(!r)return;
+ document.getElementById("readerText").textContent=readerPages[readerPage]||"";
+ document.getElementById("readerText").style.fontSize=fontSize+"px";
+ document.getElementById("readerPageLabel").textContent="Page "+(readerPage+1)+" of "+readerPages.length;
+ r.page=readerPage;r.pages=readerPages.length;r.finished=readerPage===readerPages.length-1;
+ saveAll();refresh();
+ document.getElementById("readerMessage").textContent=r.finished?"🎉 You have reached the end of this book!":"Your reading progress is saved on this browser.";
+}
+function nextPage(){if(readerPage<readerPages.length-1){readerPage++;displayReader()}else{current().reading[currentBookId].finished=true;saveAll();displayReader()}}
+function previousPage(){if(readerPage>0){readerPage--;displayReader()}}
+function changeFont(n){fontSize=Math.max(14,Math.min(28,fontSize+n));document.getElementById("readerText").style.fontSize=fontSize+"px"}
+function renderQuizStart(){
+ document.getElementById("quizArea").classList.add("hidden");
+ document.getElementById("quizStart").classList.remove("hidden");
+ document.getElementById("quizStart").innerHTML=Object.keys(quizzes).map(s=>'<div class="card"><h3>🧠 '+s+'</h3><p class="muted">3 questions · 10 points each</p><button onclick="startQuiz('+JSON.stringify(s)+')">Start quiz</button></div>').join("");
+}
+function startQuiz(subject){
+ quizSubject=subject;quizQuestions=quizzes[subject];quizIndex=0;quizScore=0;
+ document.getElementById("quizStart").classList.add("hidden");document.getElementById("quizArea").classList.remove("hidden");showQuestion();
+}
+function showQuestion(){
+ const q=quizQuestions[quizIndex],area=document.getElementById("quizArea");
+ area.innerHTML='<span class="pill">'+escapeHTML(quizSubject)+'</span><p class="muted">Question '+(quizIndex+1)+' of '+quizQuestions.length+'</p><h2>'+escapeHTML(q[0])+'</h2>'+q[2].map(a=>'<button class="secondary" style="display:block;width:100%;text-align:left;margin:9px 0" onclick="answerQuiz('+JSON.stringify(a)+')">'+escapeHTML(a)+'</button>').join("");
+}
+function answerQuiz(answer){
+ const q=quizQuestions[quizIndex],area=document.getElementById("quizArea");
+ const correct=answer===q[1];if(correct){quizScore+=10;area.innerHTML+='<p style="color:green;font-weight:bold">Correct! +10 points 🎉</p>'}else area.innerHTML+='<p style="color:#b12e55">Not quite. The correct answer is '+escapeHTML(q[1])+'.</p>';
+ area.querySelectorAll("button").forEach(b=>b.disabled=true);
+ const next=document.createElement("button");next.textContent=quizIndex===quizQuestions.length-1?"See results":"Next question";next.onclick=()=>{quizIndex++;if(quizIndex<quizQuestions.length)showQuestion();else finishQuiz()};area.appendChild(next);
+}
+function finishQuiz(){
+ const d=current();d.points+=quizScore;d.quizzes++;saveAll();refresh();
+ document.getElementById("quizArea").innerHTML='<h2>Quiz completed! 🎉</h2><p>You scored '+quizScore+' out of 30 points.</p><p>You now have '+d.points+' Wonder points.</p><button onclick="renderQuizStart()">Try another quiz</button>';
+}
+function saveStory(){
+ const title=document.getElementById("storyTitle").value.trim(),body=document.getElementById("storyBody").value.trim();
+ if(!title||!body){alert("Please add a title and some writing.");return}
+ current().stories.unshift({id:Date.now(),title,body,date:new Date().toLocaleDateString()});saveAll();
+ document.getElementById("storyTitle").value="";document.getElementById("storyBody").value="";renderStories();alert("Your creation has been saved!");
+}
+function renderStories(){
+ document.getElementById("storyList").innerHTML=current().stories.map(s=>'<div class="card"><h3>'+escapeHTML(s.title)+'</h3><p class="muted">'+escapeHTML(s.date||"")+'</p><p>'+escapeHTML(s.body.slice(0,180))+(s.body.length>180?"...":"")+'</p><div class="actions"><button class="secondary small" onclick="viewStory('+s.id+')">Read</button><button class="danger small" onclick="deleteStory('+s.id+')">Delete</button></div></div>').join("")||'<p class="muted">Your saved stories will appear here.</p>';
+}
+function viewStory(id){const s=current().stories.find(x=>x.id===id);if(s)alert(s.title+"\n\n"+s.body)}
+function deleteStory(id){if(confirm("Delete this creation?")){current().stories=current().stories.filter(s=>s.id!==id);saveAll();renderStories()}}
+function saveCharacter(){
+ const name=document.getElementById("characterName").value.trim(),type=document.getElementById("characterType").value,description=document.getElementById("characterDescription").value.trim();
+ if(!name){alert("Please give your character a name.");return}
+ current().characters.unshift({id:Date.now(),name,type,description});saveAll();
+ document.getElementById("characterName").value="";document.getElementById("characterDescription").value="";renderCharacters();
+}
+function renderCharacters(){
+ document.getElementById("characterList").innerHTML=current().characters.map(c=>'<div class="card"><div style="font-size:32px">🎭</div><h3>'+escapeHTML(c.name)+'</h3><span class="pill">'+escapeHTML(c.type)+'</span><p>'+escapeHTML(c.description)+'</p><button class="danger small" onclick="deleteCharacter('+c.id+')">Delete</button></div>').join("")||'<p class="muted">Your characters will appear here.</p>';
+}
+function deleteCharacter(id){if(confirm("Delete this character?")){current().characters=current().characters.filter(c=>c.id!==id);saveAll();renderCharacters()}}
+function renderAchievements(){
+ const d=current(),started=Object.keys(d.reading).length,finished=Object.values(d.reading).filter(r=>r.finished).length;
+ const achievements=[
+ ["🌱","First steps","Open your first book",started>=1],
+ ["📚","Book explorer","Start 5 books",started>=5],
+ ["🏁","The ending","Finish your first book",finished>=1],
+ ["🧠","Quiz beginner","Complete your first quiz",d.quizzes>=1],
+ ["🏆","Quiz champion","Complete 5 quizzes",d.quizzes>=5],
+ ["✍️","Creative mind","Save your first story",d.stories.length>=1],
+ ["🎭","Character creator","Create your first character",d.characters.length>=1],
+ ["⭐","Wonder collector","Earn 100 points",d.points>=100]
+ ];
+ document.getElementById("achievementList").innerHTML=achievements.map(a=>'<div class="card"><div style="font-size:32px">'+a[0]+'</div><h3>'+a[1]+'</h3><p class="muted">'+a[2]+'</p><span class="pill">'+(a[3]?"Unlocked ✓":"Not unlocked yet")+'</span></div>').join("");
+}
+function renderProfile(){
+ const d=current(),guest=mode==="guest";
+ document.getElementById("profileDetails").innerHTML='<h2>'+escapeHTML(d.name)+'</h2><p class="muted">'+(guest?"You are using Guest Mode. No profile is required. Guest activity is saved locally in this browser.":"This is a local browser profile, not an online account.")+'</p><div class="actions"><button class="secondary" onclick="logout()">Switch user</button>'+(guest?'<button class="danger" onclick="resetGuest()">Reset guest activity</button>':'<button class="danger" onclick="deleteCurrentProfile()">Delete this profile</button>')+'</div>';
+ document.getElementById("activityDetails").innerHTML='<div class="card"><div class="stat">'+d.points+'</div><p class="muted">Wonder points</p></div><div class="card"><div class="stat">'+d.quizzes+'</div><p class="muted">Quizzes completed</p></div><div class="card"><div class="stat">'+d.stories.length+'</div><p class="muted">Saved creations</p></div><div class="card"><div class="stat">'+d.characters.length+'</div><p class="muted">Characters made</p></div>';
+}
+function resetGuest(){if(confirm("This will clear the guest reading progress, favourites, stories, characters and points on this browser. Continue?")){guestData=fresh("Guest");saveAll();openApp()}}
+function deleteCurrentProfile(){
+ if(mode!=="profile"||!activeId)return;
+ if(confirm("Delete this profile and its saved activity from this browser?")){
+  delete profiles[activeId];saveAll();document.getElementById("app").classList.add("hidden");document.getElementById("welcome").classList.remove("hidden");showProfileChooser();
+ }
+}
+loadData();
+</script>
+</body>
+</html>
